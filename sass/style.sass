@@ -1,0 +1,75 @@
+//var
+$ch1: #2ecc71 //EMERALD
+$ch2: #f1c40f //SUN FLOWER
+$ch3: #e74c3c //ALIZARIN
+$ch4: #3498db //PETER RIVER
+//https://flatuicolors.com/palette/defo
+  
+*
+  margin: 0
+  box-sizing: border-box
+  padding: 0
+//mixins
+=flex()
+  display: flex
+  justify-content: center
+  flex-direction: row
+  flex-wrap: wrap
+    //position: absolute
+=center()
+  position: absolute
+  left: 50%
+  top: 50%
+  transform: translate(-50%, -50%)
+body
+  animation: chameleon 19s infinite
+  
+.outline
+  +center()
+  +flex()
+ 
+.waves
+  +center
+  background: rgba(255, 255, 255, 0.4) // esay way to add transparent color
+  width: 25px
+  height: 25px
+  border-radius: 50%
+  &:before,&:after 
+    content: ''
+    position: absolute
+    background: white
+    margin-left: -12px
+    margin-top: -12px
+    width: 50px
+    height: 50px
+    border-radius: 50%
+    animation: wave 3s infinite linear
+  &:after 
+    opacity: 0
+    animation: wave 3s 1.5s infinite linear
+
+@keyframes wave 
+  0% 
+    transform: scale(0)
+    opacity: 1
+  
+  100% 
+    transform: scale(3.5)
+    opacity: 0
+  
+
+@keyframes chameleon 
+  0% 
+    background: $ch1
+  
+  25% 
+    background: $ch2
+  
+  50% 
+    background: $ch3
+  
+  75% 
+    background: $ch4
+  
+  100% 
+    background: $ch1
